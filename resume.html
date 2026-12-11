@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{{ resume.name }} | Professional Resume</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body class="resume-page">
+
+    <div class="resume-container">
+
+        <!-- HEADER -->
+        <header class="resume-header">
+
+    <div class="resume-header-content">
+
+        <div class="resume-personal-info">
+            <h1>{{ resume.name }}</h1>
+
+            <p class="professional-title">
+                {{ resume.qualification }}
+            </p>
+
+            <div class="contact-info">
+                <span>{{ resume.email }}</span>
+                <span>{{ resume.phone }}</span>
+                <span>{{ resume.address }}</span>
+            </div>
+        </div>
+
+        {% if resume.photo %}
+        <div class="resume-photo">
+            <img
+                src="{{ url_for('static', filename='uploads/' + resume.photo) }}"
+                alt="Profile Photo">
+        </div>
+        {% endif %}
+
+    </div>
+
+</header>
+
+        <!-- CAREER OBJECTIVE -->
+        <section class="resume-section">
+            <h2>CAREER OBJECTIVE</h2>
+
+            <p>
+                A motivated and dedicated professional seeking
+                an opportunity to apply technical knowledge,
+                problem-solving abilities and programming skills
+                while contributing to organizational growth.
+            </p>
+        </section>
+
+        <!-- EDUCATION -->
+        <section class="resume-section">
+            <h2>EDUCATION</h2>
+
+            <div class="resume-item">
+                <h3>{{ resume.qualification }}</h3>
+                <p>{{ resume.college }}</p>
+                <p class="resume-date">
+                    Graduation Year: {{ resume.year }}
+                </p>
+            </div>
+        </section>
+
+        <!-- TECHNICAL SKILLS -->
+        <section class="resume-section">
+            <h2>TECHNICAL SKILLS</h2>
+
+            <p>{{ resume.skills }}</p>
+        </section>
+
+        <!-- PROJECTS -->
+        <section class="resume-section">
+            <h2>PROJECTS</h2>
+
+            <p>{{ resume.projects }}</p>
+        </section>
+
+        <!-- PERSONAL DETAILS -->
+        <section class="resume-section">
+            <h2>PERSONAL DETAILS</h2>
+
+            <p><strong>Name:</strong> {{ resume.name }}</p>
+            <p><strong>Location:</strong> {{ resume.address }}</p>
+        </section>
+
+        <!-- FOOTER -->
+        <footer class="resume-footer">
+            <p>Professional Resume</p>
+        </footer>
+
+        <!-- ACTIONS -->
+        <div class="resume-actions">
+            <button onclick="window.print()">
+                Download PDF
+            </button>
+
+            <a href="{{ url_for('edit_resume', resume_id=resume.id) }}">
+                Edit Resume
+            </a>
+        </div>
+
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,70 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Resume Dashboard</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<nav class="navbar">
+    <a class="brand" href="/">Resume Builder</a>
+    <a href="/create">+ Create Resume</a>
+</nav>
+
+<div class="container">
+    <h1>Saved Resumes</h1>
+
+    {% for category, message in get_flashed_messages(with_categories=true) %}
+        <p class="alert">{{ message }}</p>
+    {% endfor %}
+
+    {% if resumes %}
+
+        {% for resume in resumes %}
+
+        <div class="saved-card">
+
+            <div>
+                <h2>{{ resume.full_name }}</h2>
+                <p>{{ resume.email }}</p>
+                <p>{{ resume.phone }}</p>
+            </div>
+
+            <div class="actions">
+
+                <a href="/resume/{{ resume.id }}" class="btn">
+                    View
+                </a>
+
+                <a href="/edit/{{ resume.id }}" class="btn btn-outline">
+                    Edit
+                </a>
+
+                <form method="POST"
+                      action="/delete/{{ resume.id }}"
+                      onsubmit="return confirm('Delete this resume?')">
+
+                    <button type="submit" class="btn btn-danger">
+                        Delete
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+    {% else %}
+
+        <p>No resumes available. Create your first resume!</p>
+
+    {% endif %}
+</div>
+
+</body>
+</html>

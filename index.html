@@ -1,0 +1,44 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resume Builder</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<nav class="navbar">
+    <a class="brand" href="/">Resume Builder</a>
+    <a href="/dashboard">Dashboard</a>
+</nav>
+
+<section class="hero">
+    <div>
+        <p class="tag">YOUR CAREER STARTS HERE</p>
+        <h1>Create Your Professional Resume</h1>
+        <p>Build your resume easily and save it in your database.</p>
+
+        <a href="/create" class="btn">Create My Resume</a>
+        <a href="/dashboard" class="btn btn-outline">
+            View Resumes
+        </a>
+    </div>
+
+    <div class="hero-card">
+        <h2>MY RESUME</h2>
+        <hr>
+        <h3>Personal Details</h3>
+        <p>Name | Email | Phone</p>
+        <h3>Education</h3>
+        <p>College and Qualification</p>
+        <h3>Skills</h3>
+        <p>Python | Java | HTML</p>
+    </div>
+</section>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
